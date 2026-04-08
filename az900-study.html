@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZ-900 · Field Manual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,800&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0e1116;
+    --bg-2:#151a22;
+    --ink:#e7ecf3;
+    --ink-dim:#9aa6b8;
+    --line:#1f2630;
+    --accent:#4aa3ff;
+    --accent-2:#ffb454;
+    --good:#7ee2a8;
+    --bad:#ff7b8a;
+    --serif:'Fraunces',Georgia,serif;
+    --sans:'IBM Plex Sans',system-ui,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased}
+  body{
+    background-image:
+      radial-gradient(1200px 600px at 85% -10%,rgba(74,163,255,.08),transparent 60%),
+      radial-gradient(900px 500px at -10% 110%,rgba(255,180,84,.05),transparent 60%);
+    min-height:100vh;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* Layout */
+  .shell{display:grid;grid-template-columns:280px 1fr;max-width:1400px;margin:0 auto;min-height:100vh}
+  aside{
+    border-right:1px solid var(--line);
+    padding:40px 28px;
+    position:sticky;top:0;height:100vh;overflow-y:auto;
+  }
+  aside::-webkit-scrollbar{width:6px}
+  aside::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+  main{padding:60px 70px;max-width:900px}
+
+  /* Brand */
+  .brand{margin-bottom:40px}
+  .brand .tag{font-family:var(--mono);font-size:10px;letter-spacing:.25em;color:var(--ink-dim);text-transform:uppercase}
+  .brand h1{font-family:var(--serif);font-weight:400;font-size:38px;line-height:1;margin-top:6px;font-style:italic}
+  .brand h1 span{font-style:normal;font-weight:600}
+  .brand .sub{font-family:var(--mono);font-size:11px;color:var(--ink-dim);margin-top:10px}
+
+  /* Nav */
+  nav h3{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--ink-dim);text-transform:uppercase;margin:24px 0 10px;font-weight:500}
+  nav a{
+    display:block;color:var(--ink-dim);font-size:14px;padding:6px 0;
+    border-left:2px solid transparent;padding-left:12px;margin-left:-12px;
+    transition:all .2s ease;text-decoration:none;
+  }
+  nav a:hover{color:var(--ink);border-left-color:var(--line)}
+  nav a.active{color:var(--accent);border-left-color:var(--accent)}
+
+  /* Main content */
+  .domain-label{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--accent);text-transform:uppercase}
+  h2{font-family:var(--serif);font-weight:400;font-size:52px;line-height:1.05;margin:8px 0 14px;letter-spacing:-.01em}
+  h2 em{font-style:italic;color:var(--accent-2)}
+  .lede{font-size:18px;color:var(--ink-dim);margin-bottom:50px;max-width:640px;font-weight:300}
+
+  h3{font-family:var(--serif);font-weight:600;font-size:28px;margin:50px 0 14px;letter-spacing:-.01em}
+  h4{font-family:var(--sans);font-weight:500;font-size:16px;margin:26px 0 8px;color:var(--ink);text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+  p{margin-bottom:14px;color:#c8d1df}
+  ul,ol{margin:10px 0 18px 20px;color:#c8d1df}
+  li{margin-bottom:6px}
+  strong{color:var(--ink);font-weight:500}
+  code{font-family:var(--mono);font-size:13px;background:var(--bg-2);padding:2px 6px;border-radius:3px;color:var(--accent-2)}
+
+  section{display:none;animation:fade .4s ease}
+  section.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .card{
+    background:var(--bg-2);border:1px solid var(--line);border-radius:6px;
+    padding:22px 26px;margin:20px 0;
+  }
+  .card h4{margin-top:0}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid-2 .card{margin:0}
+
+  .pill{
+    display:inline-block;font-family:var(--mono);font-size:10px;
+    padding:3px 9px;border:1px solid var(--line);border-radius:20px;
+    color:var(--ink-dim);margin-right:6px;text-transform:uppercase;letter-spacing:.1em;
+  }
+  .pill.blue{border-color:var(--accent);color:var(--accent)}
+  .pill.amber{border-color:var(--accent-2);color:var(--accent-2)}
+
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+  th{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-dim);font-weight:500}
+  td{color:#c8d1df}
+
+  blockquote{
+    border-left:3px solid var(--accent-2);padding:8px 0 8px 18px;margin:20px 0;
+    color:var(--ink-dim);font-style:italic;font-family:var(--serif);font-size:16px;
+  }
+
+  /* Practice test */
+  .quiz-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;flex-wrap:wrap;gap:16px}
+  .score-box{font-family:var(--mono);font-size:13px;color:var(--ink-dim)}
+  .score-box b{color:var(--accent);font-size:16px}
+  .btn{
+    font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.12em;
+    background:var(--accent);color:#0b1016;border:none;padding:11px 22px;border-radius:4px;
+    cursor:pointer;transition:all .2s;font-weight:500;
+  }
+  .btn:hover{background:#6eb5ff;transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent);background:transparent}
+
+  .question{
+    background:var(--bg-2);border:1px solid var(--line);border-radius:6px;
+    padding:26px 28px;margin-bottom:18px;
+  }
+  .q-num{font-family:var(--mono);font-size:11px;color:var(--ink-dim);letter-spacing:.15em}
+  .q-text{font-family:var(--serif);font-size:20px;line-height:1.4;margin:8px 0 18px;color:var(--ink)}
+  .options{list-style:none;margin:0;padding:0}
+  .options li{margin-bottom:8px}
+  .options label{
+    display:block;padding:12px 16px;border:1px solid var(--line);border-radius:4px;
+    cursor:pointer;transition:all .15s;font-size:14px;
+  }
+  .options label:hover{border-color:var(--accent);background:rgba(74,163,255,.05)}
+  .options input{display:none}
+  .options input:checked + label{border-color:var(--accent);background:rgba(74,163,255,.08);color:var(--ink)}
+  .options label.correct{border-color:var(--good);background:rgba(126,226,168,.1);color:var(--good)}
+  .options label.wrong{border-color:var(--bad);background:rgba(255,123,138,.1);color:var(--bad)}
+  .explanation{
+    margin-top:14px;padding:12px 16px;background:rgba(74,163,255,.06);
+    border-left:2px solid var(--accent);font-size:13px;color:var(--ink-dim);border-radius:2px;
+    display:none;
+  }
+  .explanation.show{display:block}
+  .explanation b{color:var(--accent);font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+
+  .result-banner{
+    background:linear-gradient(135deg,rgba(74,163,255,.12),rgba(255,180,84,.08));
+    border:1px solid var(--accent);border-radius:6px;padding:30px;text-align:center;margin-bottom:24px;
+  }
+  .result-banner h3{margin:0 0 6px;font-size:42px}
+  .result-banner p{margin:0;color:var(--ink-dim)}
+
+  @media (max-width:900px){
+    .shell{grid-template-columns:1fr}
+    aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+    main{padding:40px 24px}
+    h2{font-size:36px}
+    .grid-2{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside>
+    <div class="brand">
+      <div class="tag">Microsoft Certified</div>
+      <h1><span>AZ</span><em>-900</em></h1>
+      <div class="sub">Field manual · v1.0</div>
+    </div>
+    <nav>
+      <h3>Study notes</h3>
+      <a href="#" data-sec="intro" class="active">Overview & exam format</a>
+      <a href="#" data-sec="d1">Domain 1 · Cloud concepts</a>
+      <a href="#" data-sec="d2">Domain 2 · Architecture & services</a>
+      <a href="#" data-sec="d3">Domain 3 · Management & governance</a>
+      <h3>Assessment</h3>
+      <a href="#" data-sec="quiz">Practice test</a>
+      <h3>Reference</h3>
+      <a href="#" data-sec="cheat">Cheat sheet</a>
+    </nav>
+  </aside>
+
+  <main>
+    <!-- INTRO -->
+    <section id="intro" class="active">
+      <div class="domain-label">00 · Orientation</div>
+      <h2>Pass the <em>AZ-900</em>.<br>Understand Azure.</h2>
+      <p class="lede">Everything you need — condensed notes across the three exam domains, a curated practice test, and a last-minute cheat sheet. Study top to bottom, then take the quiz until you're consistently scoring above 85%.</p>
+
+      <h3>The exam at a glance</h3>
+      <table>
+        <tr><th>Attribute</th><th>Detail</th></tr>
+        <tr><td>Questions</td><td>40–60, mixed formats (multiple choice, drag-and-drop, scenarios)</td></tr>
+        <tr><td>Duration</td><td>45 minutes (plus ~20 min for seating/instructions)</td></tr>
+        <tr><td>Passing score</td><td><strong>700 / 1000</strong> (scaled, not a raw percentage)</td></tr>
+        <tr><td>Cost</td><td>~USD $99 (regional pricing varies)</td></tr>
+        <tr><td>Validity</td><td>Does not expire — foundational cert</td></tr>
+      </table>
+
+      <h3>Weighting by domain</h3>
+      <div class="grid-2">
+        <div class="card"><span class="pill blue">25–30%</span><h4 style="margin-top:10px">Cloud concepts</h4><p>Cloud models, benefits, economics, service types (IaaS / PaaS / SaaS).</p></div>
+        <div class="card"><span class="pill blue">35–40%</span><h4 style="margin-top:10px">Architecture & services</h4><p>Core components, compute, networking, storage, identity, databases.</p></div>
+        <div class="card"><span class="pill blue">30–35%</span><h4 style="margin-top:10px">Management & governance</h4><p>Cost, SLAs, lifecycle, tools, monitoring, security & compliance.</p></div>
+        <div class="card"><span class="pill amber">Tip</span><h4 style="margin-top:10px">Study order</h4><p>Start with Domain 1 concepts, then drill Domain 2 services — that's where most questions sit.</p></div>
+      </div>
+
+      <blockquote>The AZ-900 is not about memorizing every service. It's about understanding <em>why</em> the cloud exists, <em>what</em> Azure offers at a high level, and <em>how</em> to govern it responsibly.</blockquote>
+    </section>
+
+    <!-- DOMAIN 1 -->
+    <section id="d1">
+      <div class="domain-label">01 · Cloud concepts</div>
+      <h2>Why the <em>cloud</em> exists.</h2>
+      <p class="lede">Foundational vocabulary. Expect a handful of questions on benefits, deployment models, and service models — easy points if you know the definitions cold.</p>
+
+      <h3>Benefits of cloud computing</h3>
+      <ul>
+        <li><strong>High availability</strong> — services stay online despite failures, usually via redundancy across fault domains.</li>
+        <li><strong>Scalability</strong> — add capacity to meet demand. <em>Vertical</em> = bigger VM (scale up). <em>Horizontal</em> = more VMs (scale out).</li>
+        <li><strong>Elasticity</strong> — automatic scaling in response to real-time demand (e.g. autoscale rules).</li>
+        <li><strong>Reliability</strong> — recover from failures and continue functioning (supported by geo-redundancy).</li>
+        <li><strong>Predictability</strong> — performance predictability (autoscale, load balancing) and cost predictability (pricing calculator, cost management).</li>
+        <li><strong>Security & governance</strong> — policy enforcement, patching, compliance templates.</li>
+        <li><strong>Manageability</strong> — management <em>of</em> the cloud (autoscale, alerts) and management <em>in</em> the cloud (portal, CLI, ARM, PowerShell).</li>
+      </ul>
+
+      <h3>CapEx vs OpEx</h3>
+      <div class="grid-2">
+        <div class="card">
+          <h4>CapEx — Capital Expenditure</h4>
+          <p>Large upfront spend on physical infrastructure. Depreciates over time. Traditional on-prem model.</p>
+        </div>
+        <div class="card">
+          <h4>OpEx — Operational Expenditure</h4>
+          <p>Pay-as-you-go consumption. No upfront cost. Deductible in the same year. <strong>Cloud = OpEx.</strong></p>
+        </div>
+      </div>
+
+      <h3>The consumption-based model</h3>
+      <p>You pay only for what you use — no upfront cost, stop paying when you stop using, and pay for additional resources on demand. This is the economic heart of cloud computing.</p>
+
+      <h3>Cloud deployment models</h3>
+      <table>
+        <tr><th>Model</th><th>Who owns it</th><th>Best for</th></tr>
+        <tr><td><strong>Public</strong></td><td>Cloud provider (Microsoft)</td><td>Startups, variable workloads, cost efficiency</td></tr>
+        <tr><td><strong>Private</strong></td><td>Single organization</td><td>Regulated industries, strict compliance, legacy systems</td></tr>
+        <tr><td><strong>Hybrid</strong></td><td>Mix of public + private</td><td>Gradual migration, burst capacity, data residency</td></tr>
+      </table>
+
+      <h3>Cloud service models (the big three)</h3>
+      <div class="card">
+        <h4>IaaS — Infrastructure as a Service</h4>
+        <p>You manage: OS, runtime, data, apps. Provider manages: hardware, virtualization, networking.</p>
+        <p><strong>Examples:</strong> Azure Virtual Machines, Virtual Networks, Disks. Most flexible, most responsibility.</p>
+      </div>
+      <div class="card">
+        <h4>PaaS — Platform as a Service</h4>
+        <p>You manage: data and apps. Provider manages: everything below (OS, runtime, middleware, infra).</p>
+        <p><strong>Examples:</strong> Azure App Service, Azure SQL Database, Azure Functions. Developer-focused.</p>
+      </div>
+      <div class="card">
+        <h4>SaaS — Software as a Service</h4>
+        <p>You manage: your data and user access. Provider manages: everything.</p>
+        <p><strong>Examples:</strong> Microsoft 365, Dynamics 365, Outlook.com. Ready-to-use applications.</p>
+      </div>
+
+      <blockquote>Mnemonic: <em>"I P S — I Pay for Stuff."</em> The more letters down the list, the less you manage and the more the provider handles.</blockquote>
+
+      <h3>Shared responsibility model</h3>
+      <p>Security and operational responsibilities are split between customer and provider, depending on the service model. Some things are <strong>always the customer's responsibility</strong>, regardless of model:</p>
+      <ul>
+        <li>The data itself</li>
+        <li>Endpoints (laptops, phones)</li>
+        <li>User accounts and access management</li>
+      </ul>
+    </section>
+
+    <!-- DOMAIN 2 -->
+    <section id="d2">
+      <div class="domain-label">02 · Architecture & services</div>
+      <h2>The <em>building blocks</em> of Azure.</h2>
+      <p class="lede">This is the biggest domain. Learn the core architecture, then the main service families. Don't memorize every SKU — memorize what each service is <em>for</em>.</p>
+
+      <h3>Core architectural components</h3>
+      <table>
+        <tr><th>Component</th><th>What it is</th></tr>
+        <tr><td><strong>Region</strong></td><td>A set of datacenters in a geographic area, connected by a low-latency network. 60+ worldwide.</td></tr>
+        <tr><td><strong>Region pair</strong></td><td>Two regions ≥300mi apart for DR. Updates roll out one at a time. <em>(Note: Microsoft is phasing this out for newer regions.)</em></td></tr>
+        <tr><td><strong>Availability Zone</strong></td><td>Physically separate datacenters within a region, each with independent power/cooling/network. Protects against datacenter failure.</td></tr>
+        <tr><td><strong>Sovereign region</strong></td><td>Isolated Azure instances (US Gov, China) for compliance.</td></tr>
+        <tr><td><strong>Resource</strong></td><td>Any Azure service instance (a VM, a storage account, a database).</td></tr>
+        <tr><td><strong>Resource Group</strong></td><td>Logical container for resources sharing the same lifecycle. Resources live in exactly one RG.</td></tr>
+        <tr><td><strong>Subscription</strong></td><td>Billing boundary + access control boundary. Contains resource groups.</td></tr>
+        <tr><td><strong>Management Group</strong></td><td>Container above subscriptions for applying policy and RBAC at scale.</td></tr>
+      </table>
+
+      <blockquote>The hierarchy: <strong>Management Group → Subscription → Resource Group → Resource</strong>. Policies and permissions inherit downward.</blockquote>
+
+      <h3>Compute services</h3>
+      <div class="card">
+        <h4>Azure Virtual Machines (IaaS)</h4>
+        <p>Full control of a virtualized server. Pick OS, size, disks. Use when you need custom software or lift-and-shift.</p>
+      </div>
+      <div class="card">
+        <h4>Virtual Machine Scale Sets</h4>
+        <p>Identical, load-balanced VMs that autoscale. For stateless workloads that need horizontal scaling.</p>
+      </div>
+      <div class="card">
+        <h4>Azure App Service (PaaS)</h4>
+        <p>Managed hosting for web apps, REST APIs, mobile backends. Supports .NET, Java, Node, Python, PHP. No VM management.</p>
+      </div>
+      <div class="card">
+        <h4>Azure Container Instances (ACI)</h4>
+        <p>Fastest way to run a single container. No orchestration. Good for short-lived jobs.</p>
+      </div>
+      <div class="card">
+        <h4>Azure Kubernetes Service (AKS)</h4>
+        <p>Managed Kubernetes. Microsoft handles the control plane; you manage the worker nodes. Use for complex microservices.</p>
+      </div>
+      <div class="card">
+        <h4>Azure Functions (Serverless)</h4>
+        <p>Event-driven code. No server management. Pay only for execution time. Perfect for lightweight, triggered workloads.</p>
+      </div>
+      <div class="card">
+        <h4>Azure Virtual Desktop</h4>
+        <p>Cloud-hosted Windows desktops and apps, streamed to any device. Enables remote/BYOD scenarios.</p>
+      </div>
+
+      <h3>Networking services</h3>
+      <ul>
+        <li><strong>Virtual Network (VNet)</strong> — private network in Azure. Subnets, address spaces, peering.</li>
+        <li><strong>VNet peering</strong> — connect VNets privately; traffic stays on Microsoft backbone.</li>
+        <li><strong>VPN Gateway</strong> — encrypted tunnel over the public internet (site-to-site or point-to-site).</li>
+        <li><strong>ExpressRoute</strong> — private, dedicated connection from on-prem to Azure. Does <em>not</em> use the public internet. Higher reliability, lower latency.</li>
+        <li><strong>Azure DNS</strong> — host your DNS domains in Azure.</li>
+        <li><strong>Load Balancer</strong> — layer 4 (TCP/UDP) traffic distribution.</li>
+        <li><strong>Application Gateway</strong> — layer 7 (HTTP/HTTPS) load balancer with WAF.</li>
+        <li><strong>Azure CDN</strong> — cache content at edge locations for low-latency global delivery.</li>
+      </ul>
+
+      <h3>Storage services</h3>
+      <table>
+        <tr><th>Service</th><th>Use case</th></tr>
+        <tr><td><strong>Blob Storage</strong></td><td>Unstructured data — images, video, backups, logs. Object storage.</td></tr>
+        <tr><td><strong>File Storage</strong></td><td>Fully managed SMB/NFS file shares. Lift-and-shift file servers.</td></tr>
+        <tr><td><strong>Queue Storage</strong></td><td>Simple message queue between app components.</td></tr>
+        <tr><td><strong>Table Storage</strong></td><td>NoSQL key-value store. Cheap, massive scale.</td></tr>
+        <tr><td><strong>Disk Storage</strong></td><td>Managed disks attached to VMs.</td></tr>
+      </table>
+
+      <h4>Blob access tiers</h4>
+      <ul>
+        <li><strong>Hot</strong> — frequent access, highest storage cost, lowest access cost.</li>
+        <li><strong>Cool</strong> — infrequent, stored ≥30 days.</li>
+        <li><strong>Cold</strong> — rarely accessed, ≥90 days.</li>
+        <li><strong>Archive</strong> — offline tier, cheapest storage, highest retrieval cost, ≥180 days. Rehydration can take hours.</li>
+      </ul>
+
+      <h4>Storage redundancy</h4>
+      <ul>
+        <li><strong>LRS</strong> (Locally Redundant) — 3 copies in one datacenter. Cheapest, lowest durability.</li>
+        <li><strong>ZRS</strong> (Zone Redundant) — 3 copies across Availability Zones in one region.</li>
+        <li><strong>GRS</strong> (Geo Redundant) — LRS + async copy to a secondary region.</li>
+        <li><strong>GZRS</strong> (Geo-Zone Redundant) — ZRS + secondary region. Highest durability.</li>
+      </ul>
+
+      <h3>Database & data services</h3>
+      <ul>
+        <li><strong>Azure SQL Database</strong> — fully managed PaaS SQL Server.</li>
+        <li><strong>Azure SQL Managed Instance</strong> — near 100% SQL Server compatibility for lift-and-shift.</li>
+        <li><strong>Azure Cosmos DB</strong> — globally distributed, multi-model NoSQL. Single-digit ms latency.</li>
+        <li><strong>Azure Database for MySQL / PostgreSQL / MariaDB</strong> — managed open-source DBs.</li>
+      </ul>
+
+      <h3>Identity, access & security</h3>
+      <div class="card">
+        <h4>Microsoft Entra ID (formerly Azure Active Directory)</h4>
+        <p>Cloud-based identity and access management service. Handles sign-in, MFA, conditional access, and SSO for thousands of SaaS apps.</p>
+      </div>
+      <ul>
+        <li><strong>Authentication</strong> — proving who you are.</li>
+        <li><strong>Authorization</strong> — what you're allowed to do.</li>
+        <li><strong>MFA</strong> — something you know + something you have + something you are.</li>
+        <li><strong>Conditional Access</strong> — policy-based access decisions (location, device, risk).</li>
+        <li><strong>SSO</strong> — one sign-in, many apps.</li>
+        <li><strong>Microsoft Entra Domain Services</strong> — managed domain services (LDAP, Kerberos) without deploying domain controllers.</li>
+        <li><strong>External identities</strong> — B2B collaboration (invite partners) and B2C (customer-facing apps).</li>
+      </ul>
+    </section>
+
+    <!-- DOMAIN 3 -->
+    <section id="d3">
+      <div class="domain-label">03 · Management & governance</div>
+      <h2>Cost, <em>control</em>, and compliance.</h2>
+      <p class="lede">How you keep Azure running well — budgets, policies, monitoring, and the tools you use day-to-day. Expect questions that contrast similar-sounding services.</p>
+
+      <h3>Cost management</h3>
+      <h4>Factors that affect cost</h4>
+      <ul>
+        <li><strong>Resource type</strong> — compute, storage, bandwidth each have different pricing.</li>
+        <li><strong>Consumption</strong> — pay-as-you-go vs reserved capacity.</li>
+        <li><strong>Location (region)</strong> — pricing varies by region.</li>
+        <li><strong>Bandwidth</strong> — inbound data is usually free; outbound is charged.</li>
+        <li><strong>Subscription type</strong> — Free trial, Pay-as-you-go, EA, CSP.</li>
+      </ul>
+
+      <h4>Cost-saving tools</h4>
+      <div class="grid-2">
+        <div class="card"><h4>Pricing Calculator</h4><p>Estimate cost <em>before</em> deployment.</p></div>
+        <div class="card"><h4>TCO Calculator</h4><p>Compare on-prem vs Azure total cost of ownership.</p></div>
+        <div class="card"><h4>Azure Cost Management</h4><p>Monitor, allocate, and optimize spending <em>after</em> deployment. Set budgets & alerts.</p></div>
+        <div class="card"><h4>Azure Advisor</h4><p>Personalized recommendations across cost, security, reliability, performance, operational excellence.</p></div>
+      </div>
+
+      <h4>Ways to reduce cost</h4>
+      <ul>
+        <li><strong>Reserved Instances</strong> — commit to 1 or 3 years for up to ~72% savings.</li>
+        <li><strong>Azure Hybrid Benefit</strong> — reuse existing Windows Server / SQL licenses in Azure.</li>
+        <li><strong>Spot VMs</strong> — deeply discounted VMs that can be evicted. For interruptible workloads.</li>
+        <li><strong>Right-sizing</strong> — match VM size to actual load.</li>
+      </ul>
+
+      <h3>Service Level Agreements (SLAs)</h3>
+      <ul>
+        <li>Financially-backed agreement on uptime / performance.</li>
+        <li>Expressed as "nines": <code>99.9%</code> ≈ 8.76 hours downtime/year; <code>99.99%</code> ≈ 52.6 min/year.</li>
+        <li><strong>Composite SLA</strong> — multiply SLAs of dependent services to get overall.</li>
+        <li>Free/preview services generally have <strong>no SLA</strong>.</li>
+        <li>Availability Zones increase VM SLA (e.g. 99.99% when spread across AZs).</li>
+      </ul>
+
+      <h3>Governance tools</h3>
+      <div class="card">
+        <h4>Azure Policy</h4>
+        <p>Enforce rules on resources — e.g. "only deploy to EU regions", "require tag X". Can audit or block. Does <strong>not</strong> control user actions, controls resource state.</p>
+      </div>
+      <div class="card">
+        <h4>Role-Based Access Control (RBAC)</h4>
+        <p>Who can do what. Assigns roles (reader, contributor, owner) to identities at a scope (MG, sub, RG, resource). Controls <em>user</em> actions.</p>
+      </div>
+      <div class="card">
+        <h4>Resource Locks</h4>
+        <p>Prevent accidental deletion/modification. Two types: <code>ReadOnly</code> and <code>CanNotDelete</code>. Override even owner permissions.</p>
+      </div>
+      <div class="card">
+        <h4>Tags</h4>
+        <p>Key-value metadata for organizing, billing, automation. E.g. <code>env=prod</code>, <code>owner=finance</code>.</p>
+      </div>
+      <div class="card">
+        <h4>Microsoft Purview</h4>
+        <p>Unified data governance — discover, classify, and manage data across on-prem, multi-cloud, and SaaS.</p>
+      </div>
+
+      <blockquote>Classic exam trap: <strong>Azure Policy governs resources. RBAC governs people.</strong> Know which one you'd use for each scenario.</blockquote>
+
+      <h3>Management tools</h3>
+      <ul>
+        <li><strong>Azure Portal</strong> — web-based GUI.</li>
+        <li><strong>Azure CLI</strong> — cross-platform command line (Bash-friendly).</li>
+        <li><strong>Azure PowerShell</strong> — cmdlet-based.</li>
+        <li><strong>Cloud Shell</strong> — browser-based shell (CLI + PowerShell) from the portal.</li>
+        <li><strong>ARM templates</strong> — JSON declarative IaC.</li>
+        <li><strong>Bicep</strong> — cleaner DSL that compiles to ARM.</li>
+        <li><strong>Azure Mobile App</strong> — monitor and manage from phone.</li>
+        <li><strong>Azure Arc</strong> — extend Azure management to on-prem, multi-cloud, and edge.</li>
+      </ul>
+
+      <h3>Monitoring</h3>
+      <ul>
+        <li><strong>Azure Monitor</strong> — the umbrella platform. Collects metrics, logs, telemetry.</li>
+        <li><strong>Log Analytics</strong> — query tool for log data using KQL.</li>
+        <li><strong>Application Insights</strong> — APM for web apps. Performance, errors, user behavior.</li>
+        <li><strong>Service Health</strong> — personalized view of Azure service issues affecting <em>you</em>.</li>
+        <li><strong>Azure Status</strong> — global view of Azure health (public page).</li>
+      </ul>
+
+      <h3>Security — Defender & Sentinel</h3>
+      <div class="grid-2">
+        <div class="card">
+          <h4>Microsoft Defender for Cloud</h4>
+          <p><strong>CSPM + CWP.</strong> Assesses security posture, gives Secure Score, protects workloads across Azure, AWS, GCP.</p>
+        </div>
+        <div class="card">
+          <h4>Microsoft Sentinel</h4>
+          <p><strong>Cloud-native SIEM + SOAR.</strong> Collects security data at scale, detects threats, automates response.</p>
+        </div>
+      </div>
+
+      <h3>Trust & compliance</h3>
+      <ul>
+        <li><strong>Service Trust Portal</strong> — audit reports, compliance docs, trust resources.</li>
+        <li><strong>Microsoft Privacy Statement</strong> — how Microsoft handles personal data.</li>
+        <li><strong>Online Services Terms</strong> — licensing terms for online services.</li>
+        <li><strong>DPA</strong> — Data Processing Addendum; data protection/security terms.</li>
+      </ul>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz">
+      <div class="domain-label">04 · Practice test</div>
+      <h2>Test yourself.</h2>
+      <p class="lede">25 questions covering all three domains. Aim for 85%+ consistently before booking the exam. Submit to see your score and explanations.</p>
+
+      <div class="quiz-head">
+        <div class="score-box">Score: <b id="scoreDisplay">—</b> / 25</div>
+        <div>
+          <button class="btn ghost" id="resetBtn">Reset</button>
+          <button class="btn" id="submitBtn">Submit answers</button>
+        </div>
+      </div>
+
+      <div id="resultBanner"></div>
+      <div id="quizContainer"></div>
+    </section>
+
+    <!-- CHEAT SHEET -->
+    <section id="cheat">
+      <div class="domain-label">05 · Last-minute reference</div>
+      <h2>The <em>cheat sheet</em>.</h2>
+      <p class="lede">Scan this the morning of your exam. If any row feels unfamiliar, jump back to that section.</p>
+
+      <h3>Key distinctions that trip people up</h3>
+      <table>
+        <tr><th>If the question asks about…</th><th>The answer is</th></tr>
+        <tr><td>Layer 4 load balancing</td><td>Azure Load Balancer</td></tr>
+        <tr><td>Layer 7 (HTTP) load balancing + WAF</td><td>Application Gateway</td></tr>
+        <tr><td>Private dedicated link to on-prem (no internet)</td><td>ExpressRoute</td></tr>
+        <tr><td>Encrypted tunnel over public internet</td><td>VPN Gateway</td></tr>
+        <tr><td>Enforce organizational rules on resources</td><td>Azure Policy</td></tr>
+        <tr><td>Control who can do what</td><td>RBAC</td></tr>
+        <tr><td>Prevent accidental deletion</td><td>Resource Lock</td></tr>
+        <tr><td>Estimate cost before deployment</td><td>Pricing Calculator</td></tr>
+        <tr><td>Compare on-prem vs Azure cost</td><td>TCO Calculator</td></tr>
+        <tr><td>Monitor spending after deployment</td><td>Azure Cost Management</td></tr>
+        <tr><td>Personalized recommendations</td><td>Azure Advisor</td></tr>
+        <tr><td>Issues affecting your services</td><td>Service Health</td></tr>
+        <tr><td>Global Azure health</td><td>Azure Status</td></tr>
+        <tr><td>Managed Kubernetes</td><td>AKS</td></tr>
+        <tr><td>Single container, no orchestration</td><td>Container Instances</td></tr>
+        <tr><td>Event-driven serverless code</td><td>Azure Functions</td></tr>
+        <tr><td>Managed web app hosting</td><td>App Service</td></tr>
+        <tr><td>Extend Azure mgmt to on-prem / other clouds</td><td>Azure Arc</td></tr>
+        <tr><td>Cloud SIEM + SOAR</td><td>Microsoft Sentinel</td></tr>
+        <tr><td>Security posture + workload protection</td><td>Defender for Cloud</td></tr>
+        <tr><td>NoSQL, globally distributed, low latency</td><td>Cosmos DB</td></tr>
+        <tr><td>Managed SQL Server (lift-and-shift)</td><td>SQL Managed Instance</td></tr>
+        <tr><td>Audit reports & compliance docs</td><td>Service Trust Portal</td></tr>
+      </table>
+
+      <h3>Governance scope hierarchy</h3>
+      <p style="font-family:var(--mono);font-size:13px;color:var(--accent);background:var(--bg-2);padding:14px 18px;border-radius:4px;border:1px solid var(--line)">
+        Management Group → Subscription → Resource Group → Resource
+      </p>
+
+      <h3>Exam-day checklist</h3>
+      <ul>
+        <li>Know IaaS / PaaS / SaaS examples cold.</li>
+        <li>Know the core components (region, AZ, RG, subscription, MG).</li>
+        <li>Know the difference between Policy vs RBAC vs Locks.</li>
+        <li>Know which cost tool is for <em>before</em> vs <em>after</em> deployment.</li>
+        <li>Know what stays on-customer in the shared responsibility model.</li>
+        <li>Don't overthink. The AZ-900 rewards the straightforward answer.</li>
+      </ul>
+
+      <blockquote>You've got this. Read each question twice, eliminate obviously wrong answers, and trust your prep.</blockquote>
+    </section>
+  </main>
+</div>
+
+<script>
+// Navigation
+document.querySelectorAll('nav a').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const id=a.dataset.sec;
+    document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('nav a').forEach(x=>x.classList.remove('active'));
+    a.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+// Quiz data
+const questions = [
+  {q:"Which cloud service model gives you the most control over the underlying operating system?",opts:["SaaS","PaaS","IaaS","FaaS"],a:2,e:"IaaS (Infrastructure as a Service) provides virtualized hardware where you manage the OS, runtime, and applications."},
+  {q:"A company pays a monthly fee to use Microsoft 365. Which cloud service model is this?",opts:["IaaS","PaaS","SaaS","DaaS"],a:2,e:"Microsoft 365 is a ready-to-use application — the hallmark of SaaS."},
+  {q:"Which of these is a characteristic of the consumption-based cloud model?",opts:["Large upfront hardware purchase","Pay only for resources used","Fixed monthly cost regardless of usage","Three-year commitments required"],a:1,e:"Consumption-based means pay-as-you-go — you only pay for what you use."},
+  {q:"You want to connect your on-prem datacenter to Azure over a private, dedicated link that does not traverse the public internet. Which service?",opts:["VPN Gateway","ExpressRoute","Virtual Network Peering","Azure Bastion"],a:1,e:"ExpressRoute provides a private, dedicated connection. VPN Gateway goes over the public internet."},
+  {q:"Which Azure resource is a logical container that holds related resources sharing the same lifecycle?",opts:["Subscription","Management Group","Resource Group","Region"],a:2,e:"Resource Groups hold resources that share lifecycle. A resource lives in exactly one RG."},
+  {q:"Which service enforces organizational standards by preventing non-compliant resources from being created?",opts:["Azure RBAC","Azure Policy","Azure Blueprints","Resource Locks"],a:1,e:"Azure Policy enforces rules on resources. RBAC controls user actions, not resource state."},
+  {q:"Which tool estimates the cost of an Azure workload BEFORE you deploy it?",opts:["Azure Advisor","Cost Management","Pricing Calculator","TCO Calculator"],a:2,e:"Pricing Calculator = before deployment. Cost Management = after deployment. TCO = comparison with on-prem."},
+  {q:"Which of these is the customer's responsibility in ALL cloud service models?",opts:["Physical security","Network controls","Information and data","Operating system patching"],a:2,e:"Data and identities are always the customer's responsibility, regardless of service model."},
+  {q:"Which Azure compute service is best for running a single, short-lived container without managing orchestration?",opts:["Azure Kubernetes Service","Azure Container Instances","Azure App Service","Azure Functions"],a:1,e:"ACI is the fastest way to run a single container. AKS is for orchestrated, complex deployments."},
+  {q:"A VM spread across multiple Availability Zones receives what type of protection?",opts:["Protection against regional outages","Protection against datacenter-level failures","Protection against software bugs","Protection against network latency"],a:1,e:"Availability Zones are physically separate datacenters in a region, protecting against datacenter failure."},
+  {q:"Which storage redundancy option provides the HIGHEST durability?",opts:["LRS","ZRS","GRS","GZRS"],a:3,e:"GZRS combines zone redundancy in the primary region with geo-replication to a secondary region."},
+  {q:"What does a composite SLA refer to?",opts:["The average SLA of all Azure services","The SLA Microsoft promises each region","The combined SLA of interdependent services, calculated by multiplication","The SLA you negotiate for enterprise contracts"],a:2,e:"When services depend on each other, multiply their SLAs together to get the composite."},
+  {q:"Which tool provides personalized recommendations across cost, security, reliability, performance, and operational excellence?",opts:["Azure Monitor","Azure Advisor","Azure Policy","Service Health"],a:1,e:"Azure Advisor provides personalized best-practice recommendations."},
+  {q:"Which identity service handles authentication and SSO for cloud applications?",opts:["Active Directory Domain Services","Microsoft Entra ID","Azure Key Vault","Azure Bastion"],a:1,e:"Microsoft Entra ID (formerly Azure AD) is Microsoft's cloud identity service."},
+  {q:"Which NoSQL database offers global distribution with single-digit millisecond latency?",opts:["Azure SQL Database","Azure Cosmos DB","Azure Table Storage","Azure Database for PostgreSQL"],a:1,e:"Cosmos DB is purpose-built for global, low-latency, multi-model NoSQL workloads."},
+  {q:"Which tool lets you MONITOR and control spending after you've deployed resources?",opts:["Pricing Calculator","TCO Calculator","Azure Cost Management","Azure Advisor"],a:2,e:"Cost Management is the post-deployment tool for tracking, budgeting, and alerting."},
+  {q:"You need to prevent accidental deletion of a production database. What should you apply?",opts:["Azure Policy","Resource Lock","RBAC Reader role","Tag"],a:1,e:"Resource Locks (CanNotDelete or ReadOnly) prevent accidental changes even for Owners."},
+  {q:"Which Azure service is a cloud-native SIEM and SOAR solution?",opts:["Microsoft Defender for Cloud","Microsoft Sentinel","Azure Monitor","Microsoft Purview"],a:1,e:"Sentinel = SIEM/SOAR. Defender for Cloud = posture management and workload protection."},
+  {q:"Which service lets you extend Azure management and governance to resources running on-premises and on other clouds?",opts:["Azure Stack","Azure Arc","Azure Bastion","ExpressRoute"],a:1,e:"Azure Arc projects non-Azure resources into Azure so you can manage them with Azure tools."},
+  {q:"Which statement best describes elasticity in the cloud?",opts:["Ability to scale resources manually when needed","Ability to move workloads between regions","Ability to automatically add/remove resources to match demand","Ability to pay for reserved capacity"],a:2,e:"Elasticity is automatic scaling — think autoscale rules that react to real-time demand."},
+  {q:"Which of these is an OpEx characteristic?",opts:["Buying physical servers","Depreciating equipment over years","Paying monthly for consumed cloud services","Upfront capital investment"],a:2,e:"OpEx = operational, recurring, pay-as-you-go. Cloud is OpEx."},
+  {q:"In the governance hierarchy, what sits directly ABOVE a Subscription?",opts:["Resource Group","Management Group","Tenant","Region"],a:1,e:"Management Groups are containers that sit above subscriptions for policy and access inheritance."},
+  {q:"Which blob tier is CHEAPEST for storage but MOST expensive for retrieval?",opts:["Hot","Cool","Cold","Archive"],a:3,e:"Archive is offline — lowest storage price, highest retrieval cost and latency (hours to rehydrate)."},
+  {q:"A company wants up to 72% savings by committing to use a VM for 3 years. What should they use?",opts:["Spot VMs","Reserved Instances","Hybrid Benefit","Dev/Test pricing"],a:1,e:"Reserved Instances give up to ~72% off for 1- or 3-year commitments."},
+  {q:"Which service provides a personalized dashboard of Azure service issues that affect YOUR resources?",opts:["Azure Status","Service Health","Azure Monitor","Azure Advisor"],a:1,e:"Service Health is personalized to your resources. Azure Status is a global public page."}
+];
+
+const container = document.getElementById('quizContainer');
+function render(){
+  container.innerHTML = questions.map((q,i)=>`
+    <div class="question" data-i="${i}">
+      <div class="q-num">Question ${String(i+1).padStart(2,'0')} / 25</div>
+      <div class="q-text">${q.q}</div>
+      <ul class="options">
+        ${q.opts.map((o,j)=>`
+          <li>
+            <input type="radio" name="q${i}" id="q${i}o${j}" value="${j}">
+            <label for="q${i}o${j}" data-opt="${j}">${String.fromCharCode(65+j)}. ${o}</label>
+          </li>
+        `).join('')}
+      </ul>
+      <div class="explanation"><b>Explanation</b><br>${q.e}</div>
+    </div>
+  `).join('');
+}
+render();
+
+document.getElementById('submitBtn').addEventListener('click',()=>{
+  let score=0;
+  questions.forEach((q,i)=>{
+    const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+    const labels = document.querySelectorAll(`#quizContainer .question[data-i="${i}"] label`);
+    labels.forEach(l=>l.classList.remove('correct','wrong'));
+    if(chosen){
+      const val = parseInt(chosen.value);
+      if(val===q.a){score++;labels[val].classList.add('correct');}
+      else{labels[val].classList.add('wrong');labels[q.a].classList.add('correct');}
+    }else{
+      labels[q.a].classList.add('correct');
+    }
+    document.querySelector(`#quizContainer .question[data-i="${i}"] .explanation`).classList.add('show');
+  });
+  document.getElementById('scoreDisplay').textContent = score;
+  const pct = Math.round(score/25*100);
+  const banner = document.getElementById('resultBanner');
+  const msg = pct>=85 ? "Exam-ready. Book it." : pct>=70 ? "Close. Review the misses and retry." : "Keep studying — revisit the notes above.";
+  banner.innerHTML = `<div class="result-banner"><h3>${pct}%</h3><p>${score} of 25 correct · ${msg}</p></div>`;
+  banner.scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  render();
+  document.getElementById('scoreDisplay').textContent='—';
+  document.getElementById('resultBanner').innerHTML='';
+});
+</script>
+</body>
+</html>
